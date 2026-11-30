@@ -14,3 +14,8 @@ leads = ["Yuxiang-Huang"]
 
 [[membership.members]]
 github-username = "Yuxiang-Huang"
+title = "Developer"
+
+[[membership.members]]
+github-username = "Wunwan"
+title = "Designer"
