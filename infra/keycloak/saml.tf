@@ -7,13 +7,13 @@ resource "keycloak_saml_identity_provider" "cmu_saml" {
 
   # SAML settings
   entity_id                  = var.keycloak_realm_url
-  single_sign_on_service_url = "https://login.cmu.edu/idp/profile/SAML2/POST/SSO"
+  single_sign_on_service_url = "https://login.cmu.edu/idp/profile/SAML2/Redirect/SSO"
 
   name_id_policy_format = "Transient"
   principal_type        = "FRIENDLY_ATTRIBUTE"
   principal_attribute   = "eduPersonPrincipalName"
 
-  post_binding_authn_request = true
+  post_binding_authn_request = false
   post_binding_response      = true
   want_authn_requests_signed = true
 
