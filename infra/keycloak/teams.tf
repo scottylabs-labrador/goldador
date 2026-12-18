@@ -73,9 +73,13 @@ locals {
 
   # Generate staging clients
   staging_clients = { for k, v in var.teams : "${k}-staging" => {
-    client_id   = "${k}-staging"
-    root_url    = v.website != "" ? "https://staging.${v.website}" : ""
-    redirects   = ["https://staging.${v.server}/api/auth/oauth2/callback/keycloak", "https://staging.${v.server}/api/auth/callback/keycloak"]
+    client_id = "${k}-staging"
+    root_url  = v.website != "" ? "https://staging.${v.website}" : ""
+    # Recruit serves its UI and API through one Railway staging origin.
+    redirects = concat(
+      ["https://staging.${v.server}/api/auth/oauth2/callback/keycloak", "https://staging.${v.server}/api/auth/callback/keycloak"],
+      k == "labrador-recruit" ? ["https://recruit-web-v2-recruit-v2-staging.up.railway.app/api/auth/oauth2/callback/keycloak"] : [],
+    )
     web_origins = ["https://staging.${v.server}"]
   } if v.create_oidc_clients && v.server != "" }
 
